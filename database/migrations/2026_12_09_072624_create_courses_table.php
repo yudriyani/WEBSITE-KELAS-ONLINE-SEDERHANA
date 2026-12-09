@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->string('title');
-            $table->string('slug')->unique();
             $table->text('description');
             $table->string('instructor');
             $table->unsignedInteger('price')->default(0); // 0 = gratis

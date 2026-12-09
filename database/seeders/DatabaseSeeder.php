@@ -7,7 +7,6 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,10 +20,7 @@ class DatabaseSeeder extends Seeder
 
         $categories = collect([
             'Web Development', 'Mobile Development', 'Data & AI', 'UI/UX Design',
-        ])->map(fn ($name) => Category::firstOrCreate(
-            ['slug' => Str::slug($name)],
-            ['name' => $name]
-        ));
+        ])->map(fn ($name) => Category::firstOrCreate(['name' => $name]));
 
         $instructors = ['Budi Santoso', 'Siti Rahma', 'Andi Pratama'];
 
@@ -32,10 +28,9 @@ class DatabaseSeeder extends Seeder
             $title = "Kelas Contoh {$i}";
 
             Course::firstOrCreate(
-                ['slug' => Str::slug($title)],
+                ['title' => $title],
                 [
                     'category_id' => $categories[$i % 4]->id,
-                    'title'       => $title,
                     'description' => "Deskripsi singkat untuk {$title}. Materi dasar sampai praktik.",
                     'instructor'  => $instructors[$i % 3],
                     'price'       => $i % 3 === 0 ? 0 : 150000 * ($i % 4 + 1),
