@@ -14,6 +14,7 @@
             <ul class="navbar-nav flex-row me-auto ms-4">
                 <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('admin.categories.index') }}">Kategori</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('admin.courses.index') }}">Kelas</a></li>
             </ul>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

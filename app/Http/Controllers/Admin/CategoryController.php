@@ -53,9 +53,7 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         if ($category->courses()->exists()) {
-            return back()->withErrors([
-                'category' => 'Kategori tidak bisa dihapus karena masih memiliki kelas.',
-            ]);
+           return back()->with('error', 'Kategori tidak bisa dihapus karena masih memiliki kelas.');
         }
 
         $category->delete();
