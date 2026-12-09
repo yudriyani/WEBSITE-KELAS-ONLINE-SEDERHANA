@@ -16,4 +16,13 @@ enum RegistrationStatus: string
             self::Rejected => 'Ditolak',
         };
     }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::Pending => 'bg-yellow-lt',
+            self::Accepted => 'bg-green-lt',
+            self::Rejected => 'bg-red-lt',
+        };
+    }
 }

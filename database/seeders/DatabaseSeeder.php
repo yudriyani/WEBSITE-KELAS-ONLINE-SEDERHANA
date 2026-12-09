@@ -7,6 +7,8 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use App\Enums\RegistrationStatus;
+use App\Models\Registration;
 
 class DatabaseSeeder extends Seeder
 {
@@ -38,5 +40,19 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        $names = ['Andi', 'Budi', 'Citra', 'Dewi', 'Eko', 'Fajar', 'Gita', 'Hadi'];
+            Course::published()->take(4)->get()->each(function ($course, $index) use ($names) {
+              foreach (array_slice($names, 0, 3 + $index * 2) as $n => $name) {
+                Registration::firstOrCreate(
+                    ['course_id' => $course->id, 'email' => strtolower($name) . '@contoh.test'],
+                    [
+                        'name'   => $name,
+                        'phone'  => '0812345678' . $n,
+                        'status' => RegistrationStatus::cases()[$n % 3],
+                    ]
+                );
+            }
+        });
     }
 }
