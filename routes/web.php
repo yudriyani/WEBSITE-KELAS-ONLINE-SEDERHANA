@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\RegistrationController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\CourseRegistrationController;
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -44,3 +45,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::patch('registrations/{registration}', [RegistrationController::class, 'update'])
         ->name('registrations.update');
 });
+
+Route::post('/kelas/{course}/daftar', [CourseRegistrationController::class, 'store'])
+    ->name('courses.register');

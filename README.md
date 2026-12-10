@@ -1,58 +1,179 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Kelas Online Sederhana
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website sederhana untuk sebuah lembaga pelatihan teknologi. Pengunjung dapat melihat kelas online dan mendaftar lewat **Landing Page**, sedangkan pengelola mengatur seluruh data lewat **Dashboard Admin**.
 
-## About Laravel
+Dibuat untuk Technical Test Magang Web Developer 2027 (Future Generation Technology).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Penulis: Yudri Yani
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Versi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Komponen | Versi |
+|---|---|
+| PHP | 8.3.30 |
+| Laravel | 13.46.0 |
+| Database | MySQL 8.4 (Laragon) |
+| Composer | untuk manajemen dependensi |
 
-## Learning Laravel
+Aplikasi juga kompatibel dengan PHP 8.3 ke atas.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Template dan Pustaka Pihak Ketiga
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Semua dimuat lewat CDN, jadi **perangkat membutuhkan koneksi internet** agar tampilan muncul dengan benar.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Bagian | Template / Framework | Sumber | Lisensi |
+|---|---|---|---|
+| Dashboard Admin | Tabler 1.0.0 | https://tabler.io | MIT |
+| Landing Page | Bootstrap 5.3.3 | https://getbootstrap.com | MIT |
 
-## Agentic Development
+Konten kelas adalah data contoh (dummy) dari seeder. Landing Page memakai gradasi warna CSS sebagai hero, sehingga tidak ada gambar pihak ketiga.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Fitur
 
-```bash
-composer require laravel/boost --dev
+**Landing Page (Pengunjung)**
+- Hero, daftar kelas, detail kelas, dan informasi kontak
+- Hanya kelas berstatus *published* yang tampil
+- Pencarian kelas, filter berdasarkan kategori, dan pagination
+- Formulir pendaftaran kelas (nama, email, nomor telepon) dengan validasi dan pesan error yang jelas
+- Satu email tidak dapat mendaftar dua kali di kelas yang sama
+- Tampilan responsif (HP dan komputer)
 
-php artisan boost:install
+**Dashboard Admin**
+- Login dan logout, dashboard hanya dapat diakses setelah login
+- Ringkasan: jumlah kelas, jumlah pendaftar, dan 5 pendaftar terbaru
+- CRUD Kategori (satu kategori memiliki banyak kelas)
+- CRUD Kelas: judul, deskripsi, kategori, instruktur, harga/gratis, gambar, status (draft/published)
+- Gambar kelas disimpan memakai Storage Laravel
+- Daftar pendaftar per kelas dan ubah status (pending, diterima, ditolak)
+- Pencarian dan pagination pada daftar kelas dan kategori
+
+**Ketentuan teknis yang dipenuhi**
+- Migration dan Seeder (`php artisan migrate --seed`)
+- Relasi Eloquent (`hasMany`, `belongsTo`)
+- Form Request dan validasi dengan pesan bahasa Indonesia
+- Layout dan komponen Blade yang dipakai ulang
+- Enum PHP untuk status kelas (`CourseStatus`) dan status pendaftar (`RegistrationStatus`)
+
+## Cara Instalasi
+
+### Prasyarat
+- PHP 8.3 atau lebih baru (ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`)
+- Composer
+- MySQL, MariaDB, atau PostgreSQL
+- Git
+
+### Langkah-langkah
+
+1. Clone repository dan masuk ke foldernya:
+   ```bash
+   git clone https://github.com/yudriyani/WEBSITE-KELAS-ONLINE-SEDERHANA.git
+   cd WEBSITE-KELAS-ONLINE-SEDERHANA
+   ```
+
+2. Pasang dependensi:
+   ```bash
+   composer install
+   ```
+
+3. Salin file environment lalu buat application key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Di Windows (CMD/PowerShell), ganti perintah pertama dengan `copy .env.example .env`.
+
+4. Buat database kosong, misalnya `kelas_online`, lalu sesuaikan bagian ini di file `.env`:
+   ```env
+   APP_NAME="Kelas Online"
+   APP_LOCALE=id
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=kelas_online
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+   Jika database belum ada, perintah `php artisan migrate` pada langkah berikutnya akan menawarkan untuk membuatkannya.
+
+5. Jalankan migration dan seeder:
+   ```bash
+   php artisan migrate --seed
+   ```
+
+6. Buat tautan penyimpanan agar gambar kelas dapat tampil:
+   ```bash
+   php artisan storage:link
+   ```
+
+7. Jalankan aplikasi:
+   ```bash
+   php artisan serve
+   ```
+   - Landing Page: http://127.0.0.1:8000
+   - Login Admin: http://127.0.0.1:8000/login
+
+## Akun Admin
+
+| Email | Password |
+|---|---|
+| `admin@kelasonline.test` | `password` |
+
+Akun ini dibuat otomatis oleh seeder. Ganti password-nya jika aplikasi dipasang di server yang dapat diakses publik.
+
+Seeder juga membuat 4 kategori dan 12 kelas contoh (sebagian berstatus *draft*, untuk menunjukkan bahwa kelas draft tidak tampil di Landing Page).
+
+## Struktur Database
+
+Tabel utama:
+
+- `categories`: id, name
+- `courses`: id, category_id (FK), title, description, instructor, price (0 = gratis), image, status
+- `registrations`: id, course_id (FK), name, email, phone, status, dengan **unique (course_id, email)**
+- `users`: akun admin
+
+Relasi: satu kategori memiliki banyak kelas, dan satu kelas memiliki banyak pendaftar. Tabel lain di database (`migrations`, `sessions`, `cache`, `jobs`, dan sebagainya) adalah tabel bawaan Laravel.
+
+## Struktur Kode Penting
+
+```
+app/
+├── Enums/                  CourseStatus, RegistrationStatus
+├── Http/
+│   ├── Controllers/
+│   │   ├── Admin/          Dashboard, Category, Course, Registration
+│   │   ├── AuthController.php
+│   │   ├── LandingController.php
+│   │   └── CourseRegistrationController.php
+│   └── Requests/           Form Request untuk validasi
+└── Models/                 Category, Course, Registration, User
+resources/views/
+├── layouts/                admin.blade.php, landing.blade.php
+├── components/             alert.blade.php
+├── admin/                  dashboard, categories, courses, registrations
+├── auth/                   login
+└── landing/                home, show
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Dokumen Analisis dan Perancangan
 
-## Contributing
+Berisi daftar kebutuhan fungsional, use case diagram, dan ERD.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Tautan dokumen: *(isi tautan Google Drive di sini)*
 
-## Code of Conduct
+## Fitur yang Belum Dikerjakan
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Seluruh fitur wajib sudah dikerjakan. Fitur bonus berikut **belum dikerjakan**:
 
-## Security Vulnerabilities
+- Ekspor data pendaftar ke CSV atau Excel
+- Halaman blog atau artikel
+- Email konfirmasi saat pendaftaran
+- Automated test (Pest atau PHPUnit)
+- Hosting aplikasi secara online
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Alasannya, waktu pengerjaan difokuskan pada fitur wajib dan dokumentasi terlebih dahulu.
 
-## License
+## Catatan
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Gambar kelas yang diunggah disimpan di `storage/app/public/courses` dan diakses lewat `public/storage`.
+- Ukuran maksimal gambar 2 MB dengan format JPG, PNG, atau WEBP.
