@@ -159,11 +159,11 @@ resources/views/
 
 Berisi daftar kebutuhan fungsional, use case diagram, dan ERD.
 
-- Tautan dokumen: *(isi tautan Google Drive di sini)*
+- Tautan dokumen: https://drive.google.com/drive/folders/12v2D2dSh8RffnxFLgV4UNK91Oxzq4bWW?usp=sharing
 
 ## Fitur yang Belum Dikerjakan
 
-Seluruh fitur wajib sudah dikerjakan. Fitur bonus berikut **belum dikerjakan**:
+Seluruh fitur sudah dikerjakan. Fitur bonus berikut **belum dikerjakan**:
 
 - Ekspor data pendaftar ke CSV atau Excel
 - Halaman blog atau artikel
