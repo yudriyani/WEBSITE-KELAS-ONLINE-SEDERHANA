@@ -14,6 +14,20 @@
     </div>
 
     <div class="card-body border-bottom py-3">
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="{{ route('admin.courses.registrations.index', $course) }}"
+               class="btn btn-sm {{ request('status') ? 'btn-outline-secondary' : 'btn-secondary' }}">
+                Semua ({{ $counts->sum() }})
+            </a>
+            @foreach (\App\Enums\RegistrationStatus::cases() as $status)
+                <a href="{{ route('admin.courses.registrations.index', [$course, 'status' => $status->value]) }}"
+                   class="btn btn-sm {{ request('status') === $status->value ? 'btn-primary' : 'btn-outline-primary' }}">
+                    {{ $status->label() }} ({{ $counts[$status->value] ?? 0 }})
+                </a>
+            @endforeach
+        </div>
+
         @error('status')
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
@@ -60,11 +74,11 @@
                         </span>
                     </td>
                     <td>
-                        <form method="POST" action="{{ route('admin.registrations.update', $registration) }}"
-                              class="d-flex gap-2">
+                        <form method="POST" action="{{ route('admin.registrations.update', $registration) }}">
                             @csrf
                             @method('PATCH')
-                            <select name="status" class="form-select form-select-sm">
+                            <select name="status" class="form-select form-select-sm"
+                                    onchange="this.form.requestSubmit()">
                                 @foreach (\App\Enums\RegistrationStatus::cases() as $status)
                                     <option value="{{ $status->value }}"
                                         @selected($registration->status === $status)>
@@ -72,12 +86,11 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <button class="btn btn-sm btn-primary">Simpan</button>
                         </form>
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="text-center text-muted">Belum ada pendaftar.</td></tr>
+                <tr><td colspan="6" class="text-center text-muted py-4">Belum ada pendaftar.</td></tr>
             @endforelse
             </tbody>
         </table>

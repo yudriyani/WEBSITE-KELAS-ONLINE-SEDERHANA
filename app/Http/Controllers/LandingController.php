@@ -12,27 +12,35 @@ class LandingController extends Controller
     public function index(Request $request)
     {
         $courses = Course::with('category')
-            ->published()                 // KF-02: hanya kelas published
-            ->search($request->q)         // KF-04: pencarian
-            ->when($request->category, fn ($query, $id) => $query->where('category_id', $id)) // KF-05
+            ->published()
+            ->search($request->q)
+            ->when($request->category, fn ($query, $id) => $query->where('category_id', $id))
             ->latest()
-            ->paginate(6)                 // KF-06: pagination
+            ->paginate(6)
             ->withQueryString();
 
         return view('landing.home', [
-            'courses'    => $courses,
-            'categories' => Category::orderBy('name')->get(),
+            'courses'         => $courses,
+            'categories'      => Category::orderBy('name')->get(),
+            'totalCourses'    => Course::published()->count(),
+            'totalCategories' => Category::count(),
         ]);
     }
 
-    // KF-03: detail kelas
     public function show(Course $course)
     {
-        // Kelas draft tidak boleh dibuka lewat URL langsung
         abort_unless($course->status === CourseStatus::Published, 404);
 
         $course->load('category');
 
-        return view('landing.show', compact('course'));
+        $related = Course::with('category')
+            ->published()
+            ->where('category_id', $course->category_id)
+            ->whereKeyNot($course->id)
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('landing.show', compact('course', 'related'));
     }
 }

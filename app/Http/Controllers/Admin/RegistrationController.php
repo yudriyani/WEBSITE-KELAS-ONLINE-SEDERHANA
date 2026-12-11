@@ -25,7 +25,12 @@ class RegistrationController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.registrations.index', compact('course', 'registrations'));
+        $counts = $course->registrations()
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return view('admin.registrations.index', compact('course', 'registrations', 'counts'));
     }
 
     // KF-17: ubah status pendaftar
